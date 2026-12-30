@@ -1,0 +1,160 @@
+.sigecam-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.sigecam-sidebar {
+  width: 260px;
+  background: #0f172a;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sigecam-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 40px;
+}
+
+.sigecam-brand > i {
+  font-size: 35px;
+  color: #38bdf8;
+}
+
+.sigecam-brand h4 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.sigecam-brand small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.sigecam-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sigecam-menu button {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  padding: 14px;
+  text-align: left;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.sigecam-menu button:hover,
+.sigecam-menu button.activo {
+  background: #2563eb;
+  color: white;
+}
+
+.sigecam-sidebar-footer {
+  margin-top: auto;
+  padding: 15px;
+  border-top: 1px solid #334155;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sigecam-main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.sigecam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.sigecam-header h2 {
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.sigecam-header p {
+  color: #64748b;
+  margin: 0;
+}
+
+.sigecam-card {
+  background: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.stat-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card p {
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.stat-card h2 {
+  font-weight: 800;
+  margin: 0;
+}
+
+.stat-icon {
+  font-size: 35px;
+}
+
+@media (max-width: 768px) {
+  .sigecam-layout {
+    flex-direction: column;
+  }
+
+  .sigecam-sidebar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .sigecam-brand {
+    margin-bottom: 15px;
+  }
+
+  .sigecam-menu {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sigecam-menu button {
+    white-space: nowrap;
+  }
+
+  .sigecam-sidebar-footer {
+    display: none;
+  }
+
+  .sigecam-main {
+    padding: 20px;
+  }
+
+  .sigecam-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
