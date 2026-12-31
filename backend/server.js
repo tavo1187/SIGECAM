@@ -1,9 +1,14 @@
 const express = require('express');
 const pool = require('./db');
+const cors = require('cors');
 
 const app = express();
-const PORT = 3000;
-
+const PORT = process.env.PORT || 3000;
+app.use(cors({
+  origin: 'https://sigecam-e4238.web.app',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type']
+}));
 app.use(express.json());
 
 // Ruta principal

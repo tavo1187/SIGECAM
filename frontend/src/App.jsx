@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
-const API = '/api';
+const API = import.meta.env.PROD
+  ? 'https://sigecam-backend.onrender.com/api'
+  : '/api';
 
 function App() {
   const [camaras, setCamaras] = useState([]);
@@ -177,7 +179,7 @@ function App() {
     }
 
     try {
-      const respuesta = await fetch(`/api/camaras/${camara.id}`, {
+      const respuesta = await fetch(`${API}/camaras/${camara.id}`, {
         method: 'DELETE'
       });
 
@@ -185,7 +187,7 @@ function App() {
         throw new Error('No se pudo eliminar la cámara');
       }
 
-      const actualizada = await fetch('/api/camaras');
+     const actualizada = await fetch(`${API}/camaras`);
       const datos = await actualizada.json();
 
       setCamaras(datos);
@@ -333,7 +335,7 @@ function FormularioCamara({ alGuardar, camaraEditar }) {
   });
 
   useEffect(() => {
-    fetch('/api/ubicaciones')
+    fetch(`${API}/ubicaciones`)
       .then(res => res.json())
       .then(datos => setUbicaciones(datos))
       .catch(() => setError('No se pudieron cargar las ubicaciones'));
@@ -367,10 +369,10 @@ useEffect(() => {
     setError('');
 
     try {
-      const respuesta = await fetch(
+  const respuesta = await fetch(
   camaraEditar
-    ? `/api/camaras/${camaraEditar.id}`
-    : '/api/camaras',
+    ? `${API}/camaras/${camaraEditar.id}`
+    : `${API}/camaras`,
   {
     method: camaraEditar ? 'PUT' : 'POST',
         headers: {
@@ -553,7 +555,7 @@ function ModuloUbicaciones() {
   const [mensaje, setMensaje] = useState('');
 
   const cargar = async () => {
-    const respuesta = await fetch('/api/ubicaciones');
+    const respuesta = await fetch(`${API}/ubicaciones`);
     if (!respuesta.ok) throw new Error('Error al consultar ubicaciones');
     setUbicaciones(await respuesta.json());
   };
@@ -566,7 +568,7 @@ function ModuloUbicaciones() {
     e.preventDefault();
 
     try {
-      const respuesta = await fetch('/api/ubicaciones', {
+      const respuesta = await fetch(`${API}/ubicaciones`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre, descripcion })
@@ -652,9 +654,9 @@ function ModuloMantenimientos() {
 
   const cargar = async () => {
     const [r1, r2] = await Promise.all([
-      fetch('/api/mantenimientos'),
-      fetch('/api/camaras')
-    ]);
+  fetch(`${API}/mantenimientos`),
+  fetch(`${API}/camaras`)
+]);
 
     if (!r1.ok || !r2.ok) {
       throw new Error('No se pudieron consultar los datos');
@@ -672,7 +674,7 @@ function ModuloMantenimientos() {
     e.preventDefault();
 
     try {
-      const respuesta = await fetch('/api/mantenimientos', {
+    const respuesta = await fetch(`${API}/mantenimientos`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
