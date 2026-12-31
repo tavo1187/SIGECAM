@@ -5,8 +5,19 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(cors({
-  origin: 'https://sigecam-e4238.web.app',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  origin: (origin, callback) => {
+    const permitidos = [
+      'https://sigecam-e4238.web.app',
+      'http://localhost:5173'
+    ];
+
+    if (!origin || permitidos.includes(origin.trim())) {
+      callback(null, true);
+    } else {
+      callback(new Error('Origen no permitido por CORS'));
+    }
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type']
 }));
 app.use(express.json());
